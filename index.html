@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>CountDown Timer</title>
+  </head>
+  <body>
+    <main
+      class="app"
+      role="application"
+      aria-label="TimeMaster – Countdown Timer"
+    >
+      <h1>TimeMaster – Countdown Timer</h1>
+
+      <div class="row" aria-label="Timer input">
+        <label for="time">Time (MM:SS)</label>
+        <input
+          id="time"
+          type="text"
+          inputmode="numeric"
+          placeholder="05:00"
+          aria-describedby="hint"
+          pattern="^\\d{1,2}:\\d{2}$"
+        />
+        <button id="startPause" class="btn btn-accent">Start</button>
+        <button id="reset" class="btn btn-ghost" disabled>Reset</button>
+      </div>
+
+      <div id="display" class="timer" aria-live="polite" aria-atomic="true">
+        00:00
+      </div>
+      <div id="hint" class="hint">
+        Enter minutes and seconds, e.g., 05:00 or 2:30
+      </div>
+    </main>
+
+    <audio id="beep" preload="auto">
+      <source src="sound/alarm-beep-34359.mp3" type="audio/mp3" />
+    </audio>
+    <script src="script.js"></script>
+  </body>
+</html>
